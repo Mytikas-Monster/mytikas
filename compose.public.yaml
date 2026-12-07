@@ -23,7 +23,7 @@ x-backend: &backend
   stop_grace_period: 45s
 services:
   db:
-    image: postgres:18-bookworm
+    image: postgres:19-bookworm
     environment:
       POSTGRES_USER: mytikas_public
       POSTGRES_DB: mytikas_public
@@ -47,7 +47,7 @@ services:
       db:
         condition: service_healthy
   runtime-grants:
-    image: postgres:18-bookworm
+    image: postgres:19-bookworm
     command: [psql, -X, -q, -v, ON_ERROR_STOP=1, -f, /scripts/public-runtime-role.sql]
     environment:
       PGHOST: db
